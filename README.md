@@ -45,6 +45,14 @@ php artisan test
 Stripe（Sandbox環境）を利用しています。Stripeのテストアカウントを作成し、テスト用のシークレットキーを取得してください。取得したキーを`.env`に設定します。
 `.env`の`STRIPE_SECRET`にテスト用シークレットキーを設定して下さい。
 
+## コード整形
+
+Laravel Pintを使用してコードの自動整形を行っています。
+
+```bash
+docker compose exec php ./vendor/bin/pint
+```
+
 ##　　開発環境
 
 - **アプリ**: http://localhost/
@@ -58,6 +66,7 @@ Stripe（Sandbox環境）を利用しています。Stripeのテストアカウ�
 - Laravel 13.45.0
 - MySQL 8.0
 - nginx 1.21.1
+- Laravel Pint 1.32.3（コード自動整形）
 
 ##　　ER図
 ![ER図](src/app/docs/er.png)
