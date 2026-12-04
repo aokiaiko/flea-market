@@ -20,16 +20,13 @@ class AddPaymentMethodToPurchasesTable extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
     public function down(): void
     {
-         Schema::table('purchases', function (Blueprint $table) {
-          if (Schema::hasColumn('purchases', 'payment_method')) {
-            $table->dropColumn('payment_method');
-         }
+        Schema::table('purchases', function (Blueprint $table) {
+            if (Schema::hasColumn('purchases', 'payment_method')) {
+                $table->dropColumn('payment_method');
+            }
         });
     }
-        
 }

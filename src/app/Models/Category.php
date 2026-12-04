@@ -11,7 +11,7 @@ class Category extends Model
 
     public function items()
     {
-      return $this->belongsToMany(Item::class);
+        return $this->belongsToMany(Item::class);
     }
 
     protected $fillable = [

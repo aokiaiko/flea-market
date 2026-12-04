@@ -16,9 +16,9 @@ class CreateAddressesTable extends Migration
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('postcode',8);
-            $table->string('address',100);
-            $table->string('building',100)->nullable();
+            $table->string('postcode', 8);
+            $table->string('address', 100);
+            $table->string('building', 100)->nullable();
             $table->timestamps();
         });
     }
@@ -31,8 +31,5 @@ class CreateAddressesTable extends Migration
     public function down()
     {
         Schema::dropIfExists('addresses');
-    }          
+    }
 }
-
-   
-

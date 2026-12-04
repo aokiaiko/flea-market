@@ -10,9 +10,9 @@ class FavoriteController extends Controller
 {
     public function store($item_id)
     {
-    $item = Item::findOrFail($item_id);
+        $item = Item::findOrFail($item_id);
 
-    Favorite::firstOrCreate([
+        Favorite::firstOrCreate([
             'user_id' => Auth::id(),
             'item_id' => $item->id,
         ]);
@@ -25,8 +25,8 @@ class FavoriteController extends Controller
         $item = Item::findOrFail($item_id);
 
         Favorite::where('user_id', Auth::id())
-                ->where('item_id', $item->id)
-                ->delete();
+            ->where('item_id', $item->id)
+            ->delete();
 
         return redirect()->back();
     }

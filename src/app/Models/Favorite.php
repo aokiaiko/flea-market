@@ -20,6 +20,6 @@ class Favorite extends Model
     }
 
     protected $fillable = [
-        'user_id', 'item_id'
+        'user_id', 'item_id',
     ];
 }

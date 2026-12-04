@@ -24,24 +24,23 @@ class RegisterRequest extends FormRequest
     public function rules()
     {
         return [
-            'name'=>'required',
-            'email' =>['required','regex:/^[^@\s]+@[^@\s]+\.[^@\s]+$/'],
-            'password'=>['required','min:8'],
-            'password_confirmation'=>['required','same:password'],
+            'name' => 'required',
+            'email' => ['required', 'regex:/^[^@\s]+@[^@\s]+\.[^@\s]+$/'],
+            'password' => ['required', 'min:8'],
+            'password_confirmation' => ['required', 'same:password'],
         ];
     }
 
-     public function messages()
+    public function messages()
     {
         return [
-             'name.required' => 'お名前を入力してください',
-             'email.required' => 'メールアドレスを入力してください',
-             'email.regex' => 'メールアドレスはメール形式で入力してください',
-             'password.required' => 'パスワードを入力してください',
-             'password.min' => 'パスワードは８文字以上で入力してください',
-             'password_confirmation.required' =>'確認パスワードを入力してください',
-             'password_confirmation.same' => 'パスワードと一致しません',
+            'name.required' => 'お名前を入力してください',
+            'email.required' => 'メールアドレスを入力してください',
+            'email.regex' => 'メールアドレスはメール形式で入力してください',
+            'password.required' => 'パスワードを入力してください',
+            'password.min' => 'パスワードは８文字以上で入力してください',
+            'password_confirmation.required' => '確認パスワードを入力してください',
+            'password_confirmation.same' => 'パスワードと一致しません',
         ];
     }
 }
-

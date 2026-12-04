@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\ItemImage;
 use App\Models\Item;
+use App\Models\ItemImage;
+use Illuminate\Database\Seeder;
 
 class ItemImageSeeder extends Seeder
 {
@@ -15,26 +15,26 @@ class ItemImageSeeder extends Seeder
      */
     public function run()
     {
-        $items =Item::all();
+        $items = Item::all();
 
-       $imagePaths = [
-        'items/watch.jpg',
-        'items/disc.jpg',
-        'items/onion.jpg',
-        'items/shoes.jpg',
-        'items/pc.jpg',
-        'items/microphon.jpg',
-        'items/bag.jpg',
-        'items/tumbler.jpg',
-        'items/grinder.jpg',
-        'items/cosmetics.jpg',
-       ];
+        $imagePaths = [
+            'items/watch.jpg',
+            'items/disc.jpg',
+            'items/onion.jpg',
+            'items/shoes.jpg',
+            'items/pc.jpg',
+            'items/microphon.jpg',
+            'items/bag.jpg',
+            'items/tumbler.jpg',
+            'items/grinder.jpg',
+            'items/cosmetics.jpg',
+        ];
 
-     foreach ($items as $index => $item) {
-        ItemImage::create([
-            'image_path' => $imagePaths[$index],
-            'item_id' => $item->id,
-        ]);
-      }
+        foreach ($items as $index => $item) {
+            ItemImage::create([
+                'image_path' => $imagePaths[$index],
+                'item_id' => $item->id,
+            ]);
+        }
     }
 }

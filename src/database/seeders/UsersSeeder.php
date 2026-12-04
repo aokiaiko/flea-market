@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class UsersSeeder extends Seeder
 {
@@ -17,8 +17,8 @@ class UsersSeeder extends Seeder
         User::create([
             'name' => 'テストユーザー1',
             'email' => 'test@test.com',
-            'password'=>bcrypt('password'),
-            
+            'password' => bcrypt('password'),
+
         ]);
 
         User::create([
@@ -27,5 +27,4 @@ class UsersSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
     }
-       
 }
