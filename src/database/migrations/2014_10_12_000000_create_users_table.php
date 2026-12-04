@@ -15,10 +15,10 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name',50);
-            $table->string('email',255)->unique();
-            $table->string('password',255);
-            $table->string('profile_image',255)->nullable();
+            $table->string('name', 50);
+            $table->string('email', 255)->unique();
+            $table->string('password', 255);
+            $table->string('profile_image', 255)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamps();
         });

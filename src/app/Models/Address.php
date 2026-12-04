@@ -10,7 +10,7 @@ class Address extends Model
     use HasFactory;
 
     protected $fillable = [
-        'postcode', 'address', 'building', 'user_id'
+        'postcode', 'address', 'building', 'user_id',
     ];
 
     public function user()
@@ -22,6 +22,4 @@ class Address extends Model
     {
         return $this->hasMany(Purchase::class);
     }
-
-
 }

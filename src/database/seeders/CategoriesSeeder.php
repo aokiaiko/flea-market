@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Category;
+use Illuminate\Database\Seeder;
 
 class CategoriesSeeder extends Seeder
 {
@@ -15,24 +15,24 @@ class CategoriesSeeder extends Seeder
     public function run()
     {
         $names = [
-           'ファッション',
-           '家電',
-           'インテリア',
-           'レディース',
-           'メンズ',
-           'コスメ',
-           '本',
-           'ゲーム',
-           'スポーツ',
-           'キッチン',
-           'ハンドメイド',
-           'アクセサリー',
-           'おもちゃ',
-           'ベビー・キッズ'
+            'ファッション',
+            '家電',
+            'インテリア',
+            'レディース',
+            'メンズ',
+            'コスメ',
+            '本',
+            'ゲーム',
+            'スポーツ',
+            'キッチン',
+            'ハンドメイド',
+            'アクセサリー',
+            'おもちゃ',
+            'ベビー・キッズ',
         ];
 
         foreach ($names as $name) {
-             Category::create(['name' => $name]);
+            Category::create(['name' => $name]);
         }
     }
 }

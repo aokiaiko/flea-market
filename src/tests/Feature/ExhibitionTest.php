@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
-use App\Models\User;
 use App\Models\Category;
-use App\Models\Item;use Illuminate\Http\UploadedFile;
+use App\Models\Item;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
 
 class ExhibitionTest extends TestCase
 {
@@ -25,10 +25,10 @@ class ExhibitionTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $image = UploadedFile::fake()->create('item.jpg',100, 'image/jpeg');
+        $image = UploadedFile::fake()->create('item.jpg', 100, 'image/jpeg');
 
         $category = Category::create([
-           'name' => 'テストカテゴリー',
+            'name' => 'テストカテゴリー',
         ]);
 
         $response = $this->actingAs($user)->get('/sell');
@@ -59,8 +59,8 @@ class ExhibitionTest extends TestCase
         $item = Item::where('name', 'テスト商品')->firstOrFail();
 
         $this->assertDatabaseHas('category_item', [
-           'item_id' => $item->id,
-           'category_id' => [$category->id],
+            'item_id' => $item->id,
+            'category_id' => $category->id,
         ]);
-    }  
+    }
 }

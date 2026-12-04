@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use App\Models\Address;
 use App\Models\Item;
 use App\Models\Purchase;
 use App\Models\User;
-use App\Models\Address;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class MypageTest extends TestCase
 {
@@ -31,18 +31,18 @@ class MypageTest extends TestCase
 
     public function test_profile_image_is_displayed_on_mypage()
     {
-     $user = User::create([
-        'name' => '画像ユーザー',
-        'email' => 'image@example.com',
-        'password' => bcrypt('password123'),
-        'profile_image' => 'profiles/test.jpg',
-        'email_verified_at' => now(),
-     ]);
+        $user = User::create([
+            'name' => '画像ユーザー',
+            'email' => 'image@example.com',
+            'password' => bcrypt('password123'),
+            'profile_image' => 'profiles/test.jpg',
+            'email_verified_at' => now(),
+        ]);
 
-     $response = $this->actingAs($user)->get('/mypage');
+        $response = $this->actingAs($user)->get('/mypage');
 
-     $response->assertStatus(200);
-     $response->assertSee('profiles/test.jpg');
+        $response->assertStatus(200);
+        $response->assertSee('profiles/test.jpg');
     }
 
     public function test_selling_items_are_displayed_on_mypage()
@@ -142,5 +142,4 @@ class MypageTest extends TestCase
         $response->assertSee('111-2222');
         $response->assertSee('東京都新宿区1-1-1');
     }
-
 }

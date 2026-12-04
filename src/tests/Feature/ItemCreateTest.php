@@ -2,15 +2,12 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
-use App\Models\User;
 use App\Models\Category;
-use App\Models\Item;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-
+use Tests\TestCase;
 
 class ItemCreateTest extends TestCase
 {
@@ -27,8 +24,8 @@ class ItemCreateTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        $category =Category::create([
-            'name' => 'テストカテゴリ'
+        $category = Category::create([
+            'name' => 'テストカテゴリ',
         ]);
 
         $response = $this->actingAs($user)->post('/sell', [
@@ -39,8 +36,8 @@ class ItemCreateTest extends TestCase
             'condition' => 1,
             'category_ids' => [$category->id],
             'images' => [
-               UploadedFile::fake()->create('test.jpg', 100, 'image/jpeg'),
-            ]
+                UploadedFile::fake()->create('test.jpg', 100, 'image/jpeg'),
+            ],
         ]);
 
         $response->assertRedirect('/');
@@ -51,5 +48,4 @@ class ItemCreateTest extends TestCase
             'price' => 5000,
         ]);
     }
-
 }

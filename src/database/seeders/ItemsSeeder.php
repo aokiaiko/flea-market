@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\Item;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class ItemsSeeder extends Seeder
 {
@@ -16,7 +16,7 @@ class ItemsSeeder extends Seeder
     public function run()
     {
         $users = User::all();
-        
+
         $user1 = $users[0];
         $user2 = $users[1];
 
@@ -39,7 +39,7 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user2->id,
         ]);
-        
+
         Item::create([
             'name' => '玉ねぎ3束',
             'price' => 300,
@@ -49,7 +49,7 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user1->id,
         ]);
-        
+
         Item::create([
             'name' => '革靴',
             'price' => 4000,
@@ -58,7 +58,7 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user2->id,
         ]);
-        
+
         Item::create([
             'name' => 'ノートPC',
             'price' => 45000,
@@ -67,17 +67,17 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user1->id,
         ]);
-        
+
         Item::create([
             'name' => 'マイク',
             'price' => 8000,
-            'brand'=>'なし',
+            'brand' => 'なし',
             'description' => '高音質のレコーディング用マイク',
             'condition' => '目立った傷や汚れなし',
             'status' => 0,
             'user_id' => $user2->id,
         ]);
-       
+
         Item::create([
             'name' => 'ショルダーバッグ',
             'price' => 3500,
@@ -86,8 +86,8 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user1->id,
         ]);
-       
-         Item::create([
+
+        Item::create([
             'name' => 'タンブラー',
             'price' => 500,
             'description' => '使いやすいタンブラー',
@@ -95,7 +95,7 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user2->id,
         ]);
-        
+
         Item::create([
             'name' => 'コーヒーミル',
             'price' => 4000,
@@ -105,7 +105,7 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user1->id,
         ]);
-        
+
         Item::create([
             'name' => 'メイクセット',
             'price' => 2500,
@@ -114,6 +114,6 @@ class ItemsSeeder extends Seeder
             'status' => 0,
             'user_id' => $user2->id,
         ]);
-        
+
     }
 }

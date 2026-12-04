@@ -2,12 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Favorite;
+use App\Models\Item;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\User;
-use App\Models\Item;
-use App\Models\Favorite;
-use Illuminate\Support\Facades\DB;
 
 class FavoriteTest extends TestCase
 {
@@ -15,38 +14,38 @@ class FavoriteTest extends TestCase
 
     public function test_user_can_favorite_item()
     {
-    $user = User::create([
-        'name' => 'テストユーザー',
-        'email' => 'user@example.com',
-        'password' => bcrypt('password123'),
-        'email_verified_at' => now(),
-    ]);
+        $user = User::create([
+            'name' => 'テストユーザー',
+            'email' => 'user@example.com',
+            'password' => bcrypt('password123'),
+            'email_verified_at' => now(),
+        ]);
 
-    $seller = User::create([
-        'name' => '出品者',
-        'email' => 'seller@example.com',
-        'password' => bcrypt('password123'),
-        'email_verified_at' => now(),
-    ]);
+        $seller = User::create([
+            'name' => '出品者',
+            'email' => 'seller@example.com',
+            'password' => bcrypt('password123'),
+            'email_verified_at' => now(),
+        ]);
 
-    $item = Item::create([
-        'name' => 'テスト商品',
-        'price' => 3000,
-        'brand' => 'ブランド',
-        'description' => '説明',
-        'condition' => 1,
-        'status' => 0,
-        'user_id' => $seller->id,
-    ]);
+        $item = Item::create([
+            'name' => 'テスト商品',
+            'price' => 3000,
+            'brand' => 'ブランド',
+            'description' => '説明',
+            'condition' => 1,
+            'status' => 0,
+            'user_id' => $seller->id,
+        ]);
 
-    $response = $this->actingAs($user)->post("/items/{$item->id}/favorite");
+        $response = $this->actingAs($user)->post("/items/{$item->id}/favorite");
 
-    $response->assertRedirect();
+        $response->assertRedirect();
 
-    $this->assertDatabaseHas('favorites', [
-        'user_id' => $user->id,
-        'item_id' => $item->id,
-    ]);
+        $this->assertDatabaseHas('favorites', [
+            'user_id' => $user->id,
+            'item_id' => $item->id,
+        ]);
 
     }
 
@@ -87,8 +86,4 @@ class FavoriteTest extends TestCase
         $response->assertSee('liked', false);
         $response->assertSee('fa-solid fa-heart', false);
     }
-    
-
-
-
 }

@@ -11,7 +11,7 @@
     <div class="auth-title">
         <h1>会員登録</h1>
     </div>
-    <form class="form" action="/register" method="POST">
+    <form class="form" action="/register" method="POST" novalidate>
         @csrf
         <div class="auth-group">
            <label class="auth-label">ユーザー名</label>

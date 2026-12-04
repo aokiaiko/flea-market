@@ -19,7 +19,7 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        $rules =  [
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
@@ -44,7 +44,7 @@ class CreateNewUser implements CreatesNewUsers
             'password.required' => 'パスワードを入力してください',
             'password.string' => 'パスワードは文字列で入力してください',
             'password.min' => 'パスワードは8文字以上で入力してください',
-            'password_confirmation.required'=>'確認用パスワードを入力してください',
+            'password_confirmation.required' => '確認用パスワードを入力してください',
             'password.confirmed' => 'パスワードと一致しません',
         ];
         Validator::make($input, $rules, $messages)->validate();
