@@ -60,7 +60,7 @@ class ExhibitionTest extends TestCase
 
         $this->assertDatabaseHas('category_item', [
             'item_id' => $item->id,
-            'category_id' => [$category->id],
+            'category_id' => $category->id,
         ]);
     }
 }
